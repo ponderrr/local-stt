@@ -1,60 +1,49 @@
 [package]
 name = "whispertype"
-version = "0.3.0"
+version = "0.4.0"
 description = "Local, private speech-to-text powered by Whisper"
-authors = ["ponderrr <robert.ponder@selu.edu>"]
 license = "MIT"
-homepage = "https://github.com/ponderrr/local-stt"
 repository = "https://github.com/ponderrr/local-stt"
-keywords = ["speech-to-text", "whisper", "tauri", "cuda", "dictation"]
-categories = ["multimedia::audio", "command-line-utilities"]
 edition = "2021"
-default-run = "whispertype"
 
 [lib]
-name = "tauri_app_lib"
+name = "whispertype_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
-[[bin]]
-name = "list_audio"
-path = "src/bin/list_audio.rs"
-
-[[bin]]
-name = "audio_diag"
-path = "src/bin/audio_diag.rs"
-
-[[bin]]
-name = "moonshine_bench"
-path = "src/bin/moonshine_bench.rs"
-
 [features]
-default = ["cuda"]
 cuda = ["whisper-rs/cuda"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = ["tray-icon"] }
-tauri-plugin-opener = "2"
-tauri-plugin-shell = "2"
-tauri-plugin-global-shortcut = "2"
+tauri = { version = "2", features = [] }
+tauri-plugin-global-shortcut = "2.4"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-whisper-rs = { version = "0.15" }
-cpal = "0.17"
-enigo = { version = "0.6", features = ["x11rb", "wayland"] }
-arboard = "3"
-reqwest = { version = "0.12", features = ["stream", "json"] }
-tokio = { version = "1", features = ["full"] }
-dirs = "5"
-futures-util = "0.3"
-ringbuf = "0.4"
-libpulse-binding = "2.28"
-libpulse-simple-binding = "2.28"
-silero-vad-rust = { git = "https://github.com/sheldonix/silero-vad-rust.git" }
-ort = { version = "=2.0.0-rc.10", features = ["download-binaries", "load-dynamic", "ndarray"] }
-transcribe-rs = { version = "0.2.9", default-features = false, features = ["moonshine"] }
+whisper-rs = "0.16"
+cpal = "0.18"
+enigo = "0.6"
+ureq = "3"
 
-[dev-dependencies]
-tempfile = "3"
+[target.'cfg(target_os = "macos")'.dependencies]
+whisper-rs = { version = "0.16", features = ["metal"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+cpal = { version = "0.18", features = ["pulseaudio"] }
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+as_conversions = "warn"
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+missing_errors_doc = "allow"
+needless_pass_by_value = "allow"

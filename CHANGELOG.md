@@ -2,6 +2,33 @@
 
 All notable changes to WhisperType will be documented in this file.
 
+## [0.4.0] - 2026-12-08
+
+Rewrite for simplicity: 6,537 lines of code down to 861.
+
+### Changed
+- **Record, then transcribe once.** Removed streaming, local agreement, the Moonshine
+  dual path, both VADs (energy and Silero) and ONNX Runtime. The hotkey toggles
+  recording; the finished clip is transcribed in one Whisper pass.
+- **Audio through cpal everywhere**, including its PulseAudio host on Linux, replacing the
+  hand-written PulseAudio thread and ring buffer.
+- **Resampling averages each output slot** instead of interpolating, so 48 kHz input no
+  longer aliases into the speech band.
+- **Models:** Base, Small and Large V3 Turbo. Downloads stream over a Tauri channel.
+- **One window, no setup wizard or settings dialog.** Settings save as you change them,
+  to `~/.whispertype/settings.json` (the old `config.json` is ignored).
+- Text is always typed into the focused app; the last transcript has a Copy button.
+- Metal is on by default on macOS; CUDA is now opt-in (`--features cuda`).
+- Strict lints: typescript-eslint `strictTypeChecked` plus bans on casts, enums and
+  non-exhaustive switches; Clippy pedantic and nursery with `unwrap`/`panic` denied.
+
+### Fixed
+- The window shows an error instead of staying blank when the backend can't be reached.
+
+### Removed
+- The GitHub Actions workflow, the diagnostic binaries, and the docs that described the
+  removed pipeline.
+
 ## [0.3.0] - 2026-03-11
 
 ### Added
